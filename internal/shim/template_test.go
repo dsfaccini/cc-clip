@@ -405,6 +405,18 @@ func TestShimInterceptsMatchingInvocations(t *testing.T) {
 			expect: expectInterceptImage,
 		},
 		{
+			name:   "claude_native_xclip_targets",
+			render: XclipShim,
+			args:   []string{"-selection", "clipboard", "-o", "-t", "TARGETS"},
+			expect: expectInterceptType,
+		},
+		{
+			name:   "claude_native_xclip_image",
+			render: XclipShim,
+			args:   []string{"-selection", "clipboard", "-o", "-t", "image/png"},
+			expect: expectInterceptImage,
+		},
+		{
 			name:   "opencode_xclip_image",
 			render: XclipShim,
 			args:   []string{"-selection", "clipboard", "-t", "image/png", "-o"},

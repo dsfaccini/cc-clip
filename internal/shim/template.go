@@ -202,7 +202,7 @@ _cc_clip_post_text() {
 ARGS="$*"
 
 case "$ARGS" in
-    *"-selection clipboard"*"-t TARGETS"*"-o"*|*"-selection clipboard"*"-target TARGETS"*"-o"*)
+    *"-selection clipboard"*"-t TARGETS"*"-o"*|*"-selection clipboard"*"-target TARGETS"*"-o"*|*"-selection clipboard -o -t TARGETS"*)
         # Claude checks clipboard targets
         _cc_clip_log "intercepting TARGETS check"
         if _cc_clip_probe; then
@@ -229,7 +229,7 @@ case "$ARGS" in
         fi
         ;;
 
-    *"-selection clipboard"*"-t image/"*"-o"*|*"-selection clipboard"*"-target image/"*"-o"*)
+    *"-selection clipboard"*"-t image/"*"-o"*|*"-selection clipboard"*"-target image/"*"-o"*|*"-selection clipboard -o -t image/"*)
         # Claude reads clipboard image — fetch to temp file then cat (binary-safe + fallback-safe)
         _cc_clip_log "intercepting image read"
         if _cc_clip_probe; then
